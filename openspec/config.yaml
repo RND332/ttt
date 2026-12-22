@@ -1,0 +1,44 @@
+schema: spec-driven
+
+context: |
+  TTT is a personal Chrome/Chromium MV3 browser extension built with Addfox,
+  React, TypeScript and Bun. It adds a button to X/Twitter posts that contain
+  media and sends the post's images or video plus a link to a Telegram channel
+  through the Telegram Bot API.
+
+  Source lives in app/background/index.ts (service worker and Telegram
+  delivery), app/content/index.ts (X article button injection),
+  app/options/index.ts and src/options-ui.tsx (settings UI), and src/*.ts
+  (post extraction, page-world bridges, video discovery, metadata resolution
+  and browser video/HLS download logic). Tests are Vitest unit and jsdom tests
+  colocated as src/*.test.ts; HTML fixtures are under mocks/twitter/.
+
+  Commands: `bun run typecheck`, `bun run test`, `bun run specs:validate`,
+  `bun run build`, `bun run check` (typecheck + tests + spec validation +
+  build), and `bun run dev`.
+
+  Specs describe observable behavior: X DOM extraction, injected button UX,
+  extension storage/settings, Telegram API requests and errors, MAIN-world
+  page bridge protocols, video source ranking and download validation.
+  Write artifact prose in English; quoted UI labels keep their original text.
+
+rules:
+  proposal:
+    - State which existing capability specs change and why; list affected spec paths.
+    - Leave implementation steps to design.md and tasks.md.
+  specs:
+    - Use SHALL/MUST requirements with at least one WHEN/THEN scenario each.
+    - Keep each requirement description under 500 characters and avoid internal function or file names.
+  design:
+    - Name the affected modules and files and the verification commands from package.json.
+  tasks:
+    - Each task names its verification command or observable check (bun run test, bun run check, bun run build).
+    - Keep code and spec changes in this single repository.
+
+operations:
+  apply:
+    guidance:
+      - Run `bun run check` before finishing; run `bun run dev` only for interactive browser debugging.
+  archive:
+    guidance:
+      - Re-run `openspec validate --all --strict` after updating specs.

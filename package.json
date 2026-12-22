@@ -10,7 +10,9 @@
     "format": "oxfmt .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "postinstall": "node scripts/patch-addfox-bin.mjs"
+    "specs:validate": "openspec validate --all --strict",
+    "check": "bun run typecheck && bun run lint && bun run test && bun run specs:validate && bun run build",
+    "postinstall": "bun scripts/patch-addfox-bin.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
